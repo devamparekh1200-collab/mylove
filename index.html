@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Diya — My Everything</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff4d6d;
+            --deep-red: #c9184a;
+            --rose: #ffb3c1;
+            --gold: #f5e6be;
+            --dark: #060408;
+            --glass: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--dark);
+            color: #ede8e8;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            width: 20px; height: 20px;
+            background: var(--red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, opacity 0.2s;
+            mix-blend-mode: screen;
+        }
+        #cursor-trail {
+            position: fixed;
+            width: 8px; height: 8px;
+            border: 1px solid var(--rose);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: left 0.12s, top 0.12s;
+            opacity: 0.6;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--deep-red); border-radius: 10px; }
+
+        /* Starfield */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at 20% 40%, #1a0010 0%, #000 60%);
+        }
+
+        #floaters {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Welcome Overlay */
+        #welcome-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s ease;
+        }
+
+        .welcome-heart {
+            font-size: 5rem;
+            animation: heartbeat 1.4s infinite;
+            color: var(--red);
+            filter: drop-shadow(0 0 30px var(--red));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+        }
+
+        .welcome-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #fff;
+            margin: 20px 0 10px;
+            text-shadow: 0 0 40px rgba(255,77,109,0.6);
+        }
+
+        .welcome-sub {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 1px solid var(--red);
+            color: var(--red);
+            padding: 16px 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: none;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--red);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+
+        .enter-btn:hover::before { transform: scaleX(1); }
+        .enter-btn:hover { color: #fff; box-shadow: 0 0 40px rgba(255,77,109,0.5); }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 22px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6,4,8,0.7);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--red);
+            filter: drop-shadow(0 0 8px rgba(255,77,109,0.4));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--red); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 130px 30px 80px;
+            animation: pageFade 0.8s ease forwards;
+        }
+
+        .active-page { display: block; }
+
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glass Card */
+        .glass {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 70px;
+            box-shadow: 0 60px 120px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(255,77,109,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: var(--red);
+            text-align: center;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 20px rgba(255,77,109,0.3));
+        }
+
+        .page-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            text-align: center;
+            color: var(--rose);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--red);
+            font-size: 1.4rem;
+            margin: 40px 0;
+            opacity: 0.6;
+            letter-spacing: 10px;
+        }
+
+        /* ======== INNOVATIVE NEXT BUTTON ======== */
+        .next-btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .next-orbit {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            cursor: none;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,77,109,0.4);
+            border-radius: 50%;
+            animation: orbit-spin 3s linear infinite;
+        }
+
+        .orbit-ring::before {
+            content: '❤';
+            position: absolute;
+            top: -8px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: var(--red);
+        }
+
+        @keyframes orbit-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-core {
+            position: absolute;
+            inset: 15px;
+            background: radial-gradient(circle, rgba(255,77,109,0.3), rgba(255,77,109,0.05));
+            border-radius: 50%;
+            border: 1px solid var(--red);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .next-orbit:hover .orbit-core {
+            background: radial-gradient(circle, rgba(255,77,109,0.7), rgba(255,77,109,0.2));
+            box-shadow: 0 0 40px rgba(255,77,109,0.5);
+            transform: scale(1.05);
+        }
+
+        .next-orbit:hover .orbit-ring {
+            animation-duration: 1s;
+            border-color: var(--red);
+        }
+
+        .orbit-label {
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            margin-top: 4px;
+        }
+
+        /* Page footer hint */
+        .page-hint {
+            text-align: center;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            opacity: 0.35;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        /* ======== HOME PAGE ======== */
+        .home-intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 300;
+            line-height: 2;
+            text-align: center;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 50px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--red);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+
+        .quote-block {
+            border-left: 3px solid var(--red);
+            padding: 15px 30px;
+            margin: 35px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--rose);
+            background: rgba(255,77,109,0.05);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* ======== LETTERS PAGE ======== */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .letter-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 30px 25px;
+            border-radius: 20px;
+            cursor: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,77,109,0.15), rgba(255,77,109,0));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .letter-card:hover::before { opacity: 1; }
+
+        .letter-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--red);
+            box-shadow: 0 20px 60px rgba(255,77,109,0.2);
+        }
+
+        .letter-num {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .letter-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .letter-card p {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        .letter-icon {
+            position: absolute;
+            bottom: 15px; right: 20px;
+            font-size: 2rem;
+            opacity: 0.15;
+            transition: opacity 0.3s;
+        }
+
+        .letter-card:hover .letter-icon { opacity: 0.5; }
+
+        /* ======== LETTER MODAL ======== */
+        #letter-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(10px);
+            z-index: 5000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .modal-wrap {
+            background: #fff;
+            color: #1a1a1a;
+            width: 100%;
+            max-width: 750px;
+            max-height: 88vh;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 100px rgba(255,77,109,0.25), 0 0 0 1px rgba(255,77,109,0.2);
+            animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.85) translateY(30px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #c9184a, #ff4d6d);
+            padding: 30px 40px;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #fff;
+        }
+
+        .modal-header .letter-date {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 1.5rem;
+            cursor: none;
+            color: rgba(255,255,255,0.7);
+            background: rgba(0,0,0,0.2);
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover { background: rgba(0,0,0,0.5); color: #fff; }
+
+        .modal-body {
+            padding: 40px 50px;
+            overflow-y: auto;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #2a1a1a;
+            flex: 1;
+        }
+
+        .modal-body p { margin-bottom: 22px; }
+
+        .modal-footer {
+            padding: 20px 50px;
+            border-top: 1px solid #f0e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-nav-btn {
+            background: none;
+            border: 1px solid var(--deep-red);
+            color: var(--deep-red);
+            padding: 8px 22px;
+            border-radius: 50px;
+            cursor: none;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .modal-nav-btn:hover {
+            background: var(--deep-red);
+            color: #fff;
+        }
+
+        .modal-sign {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-red);
+        }
+
+        /* ======== TIMELINE PAGE ======== */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--red), var(--red), transparent);
+            transform: translateX(-50%);
+        }
+
+        .t-item {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 55% 20px 0;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .t-item.right {
+            justify-content: flex-start;
+            padding: 20px 0 20px 55%;
+        }
+
+        .t-dot {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            width: 16px; height: 16px;
+            background: var(--red);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--red);
+        }
+
+        .t-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px 26px;
+            max-width: 340px;
+            transition: all 0.3s;
+        }
+
+        .t-card:hover {
+            border-color: rgba(255,77,109,0.5);
+            background: rgba(255,77,109,0.06);
+        }
+
+        .t-year {
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .t-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .t-desc {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            opacity: 0.65;
+        }
+
+        /* ======== GIFTS PAGE ======== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .gift-box {
+            height: 130px;
+            background: rgba(255,77,109,0.05);
+            border: 1px dashed rgba(255,77,109,0.4);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: none;
+            font-size: 2.5rem;
+            transition: all 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255,77,109,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gift-box:hover::before { opacity: 1; }
+        .gift-box:hover {
+            border-color: var(--red);
+            transform: scale(1.06);
+            box-shadow: 0 0 35px rgba(255,77,109,0.25);
+        }
+
+        .gift-box.opened {
+            background: rgba(255,77,109,0.15);
+            border-style: solid;
+            border-color: var(--red);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 10px;
+            color: var(--rose);
+            cursor: default;
+        }
+
+        .gift-box.opened::before { opacity: 0; }
+        .gift-box.opened:hover { transform: none; }
+
+        /* ======== POETRY PAGE ======== */
+        .poem-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .poem-block {
+            margin-bottom: 50px;
+            padding: 35px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border-left: 3px solid var(--red);
+            position: relative;
+        }
+
+        .poem-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 20px;
+        }
+
+        .poem-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 2.2;
+            font-style: italic;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .poem-text span {
+            display: block;
+        }
+
+        /* ======== PROMISES PAGE ======== */
+        .promise-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+            transition: padding-left 0.3s;
+        }
+
+        .promise-item:hover { padding-left: 10px; }
+        .promise-item:last-child { border-bottom: none; }
+
+        .promise-num {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--red);
+            opacity: 0.7;
+            flex-shrink: 0;
+            width: 50px;
+        }
+
+        .promise-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .promise-text strong {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--red);
+            font-style: normal;
+            margin-bottom: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        /* ======== REASONS PAGE ======== */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .reason-card {
+            padding: 25px 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            background: rgba(255,77,109,0.1);
+            border-color: var(--red);
+            transform: translateY(-8px);
+        }
+
+        .reason-icon { font-size: 2rem; display: block; margin-bottom: 12px; }
+
+        .reason-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--rose);
+        }
+
+        .reason-desc { font-size: 0.78rem; opacity: 0.55; line-height: 1.7; }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: rgba(10,5,15,0.85);
+            backdrop-filter: blur(15px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1001;
+        }
+
+        .pulse {
+            width: 10px; height: 10px;
+            background: var(--red);
+            border-radius: 50%;
+            animation: pulseAnim 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulseAnim {
+            0% { box-shadow: 0 0 0 0 rgba(255,77,109,0.8); }
+            100% { box-shadow: 0 0 0 14px rgba(255,77,109,0); }
+        }
+
+        .music-text {
+            font-size: 0.62rem;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            opacity: 0.3;
+            text-transform: uppercase;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav { padding: 18px 25px; }
+            .nav-links { display: none; }
+            .glass { padding: 35px 25px; }
+            .page-title { font-size: 3.5rem; }
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-row { gap: 30px; }
+            .timeline::before { left: 20px; }
+            .t-item, .t-item.right { padding: 15px 15px 15px 50px; justify-content: flex-start; }
+            .t-dot { left: 20px; }
+            .modal-body { padding: 25px 25px; }
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,77,109,0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        b, strong { color: var(--red); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- Welcome -->
+<div id="welcome-overlay">
+    <div class="welcome-heart">❤</div>
+    <h2 class="welcome-title">Diya</h2>
+    <p class="welcome-sub">A love three years in the making</p>
+    <button class="enter-btn" onclick="startExperience()">Open Your Heart</button>
+</div>
+
+<!-- Background -->
+<canvas id="starfield"></canvas>
+<div id="floaters"></div>
+
+<!-- Music -->
+<div class="music-player">
+    <div class="pulse"></div>
+    <div class="music-text">
+        Eternal Devotion — For Diya<br>
+        <span style="opacity:0.4">Playing forever</span>
+    </div>
+</div>
+
+<!-- Nav -->
+<nav>
+    <div class="nav-logo">Diya</div>
+    <div class="nav-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('letters')">Letters</a>
+        <a onclick="showPage('timeline')">Memories</a>
+        <a onclick="showPage('poetry')">Poetry</a>
+        <a onclick="showPage('promises')">Promises</a>
+        <a onclick="showPage('reasons')">Why You</a>
+        <a onclick="showPage('gifts')">Gifts</a>
+    </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="page active-page">
+    <div class="glass">
+        <h1 class="page-title">My Everything</h1>
+        <p class="page-sub">"Built from 1,095 days of silent devotion."</p>
+
+        <div class="stat-row">
+            <div class="stat-item">
+                <span class="stat-num">3</span>
+                <span class="stat-label">Years of Waiting</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">1,095</span>
+                <span class="stat-label">Days of Loyalty</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">∞</span>
+                <span class="stat-label">Love Remaining</span>
+            </div>
+        </div>
+
+        <div class="divider">— ❦ —</div>
+
+        <p class="home-intro">
+            Diya, this is your corner of the universe. A space made entirely from the fragments of my thoughts, the echoes of midnight prayers, and the unshakeable loyalty I've held for you over the last <b>three years</b>. Every word here was written by someone who chose you — in silence, in prayer, and in hope — before you ever knew.
+        </p>
+
+        <div class="quote-block">
+            "Distance was never the problem. The problem was how loudly I felt you from every corner of it."
+        </div>
+
+        <p class="home-intro" style="margin-top: 20px;">
+            Explore everything — the letters, the memories, the poetry, the promises. All of it belongs to you. All of it always did.
+        </p>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('letters')" title="Go to Letters">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">✉</span>
+                    <span class="orbit-label">Letters</span>
+                </div>
+            </div>
+        </div>
+        <p class="page-hint">Click the orbit or use the nav above</p>
+    </div>
+</div>
+
+<!-- ============ LETTERS ============ -->
+<div id="letters" class="page">
+    <div class="glass">
+        <h1 class="page-title">The Archive</h1>
+        <p class="page-sub">"Words I never had the courage to send — until now."</p>
+
+        <div class="letter-grid">
+            <div class="letter-card" onclick="openLetter(1)">
+                <div class="letter-num">Letter 01</div>
+                <h3>Year One</h3>
+                <p>The Beginning of the Longing</p>
+                <span class="letter-icon">📜</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(2)">
+                <div class="letter-num">Letter 02</div>
+                <h3>The Prayer</h3>
+                <p>Conversations with the Divine</p>
+                <span class="letter-icon">🌙</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(3)">
+                <div class="letter-num">Letter 03</div>
+                <h3>The Loyalty</h3>
+                <p>The 1,095 Day Promise</p>
+                <span class="letter-icon">🔐</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(4)">
+                <div class="letter-num">Letter 04</div>
+                <h3>Babu</h3>
+                <p>Why I Call You That</p>
+                <span class="letter-icon">💌</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(5)">
+                <div class="letter-num">Letter 05</div>
+                <h3>The Future</h3>
+                <p>Our First 50 Years Together</p>
+                <span class="letter-icon">🌅</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(6)">
+                <div class="letter-num">Letter 06</div>
+                <h3>Final Vow</h3>
+                <p>To My One and Only</p>
+                <span class="letter-icon">💍</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(7)">
+                <div class="letter-num">Letter 07</div>
+                <h3>The Silence</h3>
+                <p>What I Did When You Weren't Near</p>
+                <span class="letter-icon">🌌</span>
+            </div>
+            <div class="letter-card" onclick="openLetter(8)">
+                <div class="letter-num">Letter 08</div>
+                <h3>On Your Worst Day</h3>
+                <p>A Letter for When You Fall Apart</p>
+                <span class="letter-icon">🫂</span>
+            </div>
+        </div>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('timeline')" title="Go to Memories">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">⏳</span>
+                    <span class="orbit-label">Memories</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ TIMELINE ============ -->
+<div id="timeline" class="page">
+    <div class="glass">
+        <h1 class="page-title">Memory Lane</h1>
+        <p class="page-sub">"Every chapter we lived, even the ones only I remember."</p>
+
+        <div class="timeline">
+            <div class="t-item">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">The Beginning</div>
+                    <div class="t-title">The First Glance</div>
+                    <p class="t-desc">The precise moment I knew. Not guessed. Not hoped. Knew. You walked in and the noise in my head went quiet for the first time.</p>
+                </div>
+            </div>
+            <div class="t-item right">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">Year One</div>
+                    <div class="t-title">Learning You from a Distance</div>
+                    <p class="t-desc">Watching your laugh lines form. Memorizing the way you hold your breath before you speak. Falling harder with every accidental glance.</p>
+                </div>
+            </div>
+            <div class="t-item">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">Midnight Prayers</div>
+                    <div class="t-title">Whispering Your Name</div>
+                    <p class="t-desc">Three years of prayers. Not for myself — for you. For your peace, your health, your happiness. Even when you didn't know I existed.</p>
+                </div>
+            </div>
+            <div class="t-item right">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">Year Two</div>
+                    <div class="t-title">The Hardest Part</div>
+                    <p class="t-desc">People said to let go. People said to move on. But you don't move on from your compass. You wait until you find it again.</p>
+                </div>
+            </div>
+            <div class="t-item">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">The Dark Night</div>
+                    <div class="t-title">When I Almost Gave Up</div>
+                    <p class="t-desc">There was one night I almost let go. Almost convinced myself it wasn't worth it. And then I thought of your laugh — and I decided to stay.</p>
+                </div>
+            </div>
+            <div class="t-item right">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">Year Three</div>
+                    <div class="t-title">The Final Wait</div>
+                    <p class="t-desc">Something changed in year three. The longing became peaceful. I stopped being afraid and started trusting. The universe had a plan.</p>
+                </div>
+            </div>
+            <div class="t-item">
+                <div class="t-dot"></div>
+                <div class="t-card">
+                    <div class="t-year">Today — The Miracle</div>
+                    <div class="t-title">Finally. You. Me. Us.</div>
+                    <p class="t-desc">This is the moment three years were building toward. Every prayer answered. Every silent night justified. You are here. We are real.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('poetry')" title="Go to Poetry">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">🌹</span>
+                    <span class="orbit-label">Poetry</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ POETRY ============ -->
+<div id="poetry" class="page">
+    <div class="glass">
+        <h1 class="page-title">Written for You</h1>
+        <p class="page-sub">"Every verse is a heartbeat I kept only for you."</p>
+
+        <div class="poem-container">
+            <div class="poem-block">
+                <div class="poem-title">Three Years</div>
+                <div class="poem-text">
+                    <span>Three years I carried your name like a secret,</span>
+                    <span>whispered to ceilings at 2 a.m.,</span>
+                    <span>folded inside prayers I said without words,</span>
+                    <span>hidden in the space between heartbeats.</span>
+                    <span>&nbsp;</span>
+                    <span>Three years I watched the seasons turn</span>
+                    <span>without turning away from you.</span>
+                    <span>Three years of choosing you in the dark,</span>
+                    <span>without a single light to guide me.</span>
+                    <span>&nbsp;</span>
+                    <span>And still — I would choose them all again.</span>
+                </div>
+            </div>
+
+            <div class="poem-block">
+                <div class="poem-title">What You Do to Silence</div>
+                <div class="poem-text">
+                    <span>Silence used to be heavy.</span>
+                    <span>Now it sounds like you breathing.</span>
+                    <span>Like Sunday mornings we haven't had yet.</span>
+                    <span>Like the space between my hand</span>
+                    <span>and yours — almost touching.</span>
+                    <span>&nbsp;</span>
+                    <span>You made quiet into something</span>
+                    <span>I want to live inside forever.</span>
+                </div>
+            </div>
+
+            <div class="poem-block">
+                <div class="poem-title">The Safest Place</div>
+                <div class="poem-text">
+                    <span>If I could build you a room,</span>
+                    <span>I would line the walls with every prayer</span>
+                    <span>I said for you when you weren't looking.</span>
+                    <span>&nbsp;</span>
+                    <span>I would fill it with the kind of light</span>
+                    <span>that makes everything feel manageable.</span>
+                    <span>And I would stand at the door</span>
+                    <span>and say:</span>
+                    <span>This is where the world stops.</span>
+                    <span>This is where you are safe.</span>
+                    <span>This is me.</span>
+                </div>
+            </div>
+
+            <div class="poem-block">
+                <div class="poem-title">Devotion, Defined</div>
+                <div class="poem-text">
+                    <span>It is not a grand gesture.</span>
+                    <span>It is choosing you on a Tuesday</span>
+                    <span>when everything is ordinary</span>
+                    <span>and nothing is romantic.</span>
+                    <span>&nbsp;</span>
+                    <span>It is the small, stubborn decision</span>
+                    <span>made every single morning:</span>
+                    <span>you, again.</span>
+                    <span>always you.</span>
+                    <span>only you.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('promises')" title="Go to Promises">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">🤝</span>
+                    <span class="orbit-label">Promises</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ PROMISES ============ -->
+<div id="promises" class="page">
+    <div class="glass">
+        <h1 class="page-title">My Promises</h1>
+        <p class="page-sub">"Not made lightly. Made with everything I have."</p>
+
+        <ul class="promise-list">
+            <li class="promise-item">
+                <span class="promise-num">1</span>
+                <div class="promise-text">
+                    <strong>I Promise to Show Up</strong>
+                    On your good days, I will celebrate you loudly. On your difficult days, I will sit with you in the dark and not flinch. I will not disappear when things get hard — because the version of you that struggles is just as worthy of my presence as the version of you that shines.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">2</span>
+                <div class="promise-text">
+                    <strong>I Promise My Loyalty is Unconditional</strong>
+                    Three years was just the proof of concept. I kept my loyalty when you weren't watching, when there was no reward, when every logical voice said to walk away. That same loyalty is yours for life. It doesn't expire. It doesn't have conditions. It just is.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">3</span>
+                <div class="promise-text">
+                    <strong>I Promise to Always Make You Feel Safe</strong>
+                    You will never have to wonder where you stand with me. You will never lie awake anxious about us. My love will be a steady, unmoving thing — a place you return to and always find exactly where you left it.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">4</span>
+                <div class="promise-text">
+                    <strong>I Promise to Choose You Every Single Day</strong>
+                    Love is not one big decision. It is a thousand tiny ones, made every morning. I promise to make all of them in your favor — to choose patience when I am frustrated, to choose kindness when I am tired, and to choose you, always, when it matters most.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">5</span>
+                <div class="promise-text">
+                    <strong>I Promise to Protect Your Peace</strong>
+                    I will be very careful with your heart. I know it is not a simple thing to hand someone your trust, and I will treat yours the way something irreplaceable deserves to be treated — with reverence, with caution, and with gratitude.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">6</span>
+                <div class="promise-text">
+                    <strong>I Promise to Be Your Greatest Comfort</strong>
+                    When the world is too heavy, I want to be the place that makes it lighter. I promise to learn every corner of what you need — when you need words, when you need silence, when you need me to just hold you without asking why.
+                </div>
+            </li>
+            <li class="promise-item">
+                <span class="promise-num">7</span>
+                <div class="promise-text">
+                    <strong>I Promise to Never Stop Trying</strong>
+                    I will not let love grow lazy. I will still write you notes. I will still remember what makes you smile. I will still look at you across the room decades from now and feel exactly the same thing I feel today — wonder, and gratitude, and love without a bottom.
+                </div>
+            </li>
+        </ul>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('reasons')" title="Go to Why You">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">💫</span>
+                    <span class="orbit-label">Why You</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ REASONS ============ -->
+<div id="reasons" class="page">
+    <div class="glass">
+        <h1 class="page-title">Why You, Diya</h1>
+        <p class="page-sub">"Because no list is long enough, but here is a beginning."</p>
+
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <span class="reason-icon">👁</span>
+                <div class="reason-title">The Way You See Things</div>
+                <p class="reason-desc">You notice what most people miss. The small beautiful things. It makes the world around you richer just by you being in it.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">😂</span>
+                <div class="reason-title">Your Laugh</div>
+                <p class="reason-desc">It's not polite. It's real. And when something genuinely catches you off guard, that laugh is the best sound in any room.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🔥</span>
+                <div class="reason-title">Your Strength</div>
+                <p class="reason-desc">You have carried things most people never would. Quietly. Without complaint. That quiet resilience is one of the most breathtaking things about you.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">💭</span>
+                <div class="reason-title">The Depth of Your Thought</div>
+                <p class="reason-desc">Conversations with you are not small. You bring your whole self to them. It's addictive. I never want to stop being in your mind.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🌊</span>
+                <div class="reason-title">How You Feel Things</div>
+                <p class="reason-desc">You don't do anything halfway. When you care, you care completely. That depth of feeling is exactly the kind of love I prayed for.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🌿</span>
+                <div class="reason-title">Your Gentleness</div>
+                <p class="reason-desc">With the right people, you become wonderfully soft. You offer something rare — true tenderness. I feel incredibly lucky to be someone you trust with that.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">⚡</span>
+                <div class="reason-title">Your Spirit</div>
+                <p class="reason-desc">There is an energy you carry that is entirely your own. Impossible to duplicate. It draws people in without trying. It drew me in and never let go.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">🧠</span>
+                <div class="reason-title">Your Mind</div>
+                <p class="reason-desc">Sharp. Curious. A little unpredictable. The way your thoughts move is something I want to study for the rest of my life and never fully solve.</p>
+            </div>
+            <div class="reason-card">
+                <span class="reason-icon">💞</span>
+                <div class="reason-title">You Make Me Better</div>
+                <p class="reason-desc">Being near you made me want to be more patient, more present, more worthy. You elevated me without trying. That is the rarest kind of love.</p>
+            </div>
+        </div>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('gifts')" title="Go to Gifts">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">🎁</span>
+                    <span class="orbit-label">Gifts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ GIFTS ============ -->
+<div id="gifts" class="page">
+    <div class="glass" style="text-align: center;">
+        <h1 class="page-title">Gifts for Babu</h1>
+        <p class="page-sub">"You deserve the universe. Accept these vouchers as a down payment."</p>
+
+        <p style="opacity: 0.6; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 10px;">CLICK A BOX TO REVEAL YOUR VOUCHER</p>
+
+        <div class="game-grid">
+            <div class="gift-box" id="g1" onclick="revealGift('g1','A 20-Minute Forehead Kiss Session 💋 — Redeemable Anytime')">🎁</div>
+            <div class="gift-box" id="g2" onclick="revealGift('g2','A Homemade Dinner by Me 🍝 — Your Entire Menu, Your Rules')">🎁</div>
+            <div class="gift-box" id="g3" onclick="revealGift('g3','One Full Day of Peace — No Arguments, Only You 🕊️')">🎁</div>
+            <div class="gift-box" id="g4" onclick="revealGift('g4','A Shopping Spree Date — You Lead, I Carry 🛍️')">🎁</div>
+            <div class="gift-box" id="g5" onclick="revealGift('g5','Unlimited Warm Hugs — Valid for Life 🤗')">🎁</div>
+            <div class="gift-box" id="g6" onclick="revealGift('g6','A Handwritten Letter Delivered at Midnight ✉️')">🎁</div>
+            <div class="gift-box" id="g7" onclick="revealGift('g7','A Surprise Stargazing Night — Just Us Two 🌌')">🎁</div>
+            <div class="gift-box" id="g8" onclick="revealGift('g8','Breakfast in Bed — Any Day You Wish 🥞')">🎁</div>
+            <div class="gift-box" id="g9" onclick="revealGift('g9','One Wish — Anything You Want. No Questions. 💫')">🎁</div>
+        </div>
+
+        <div class="next-btn-container">
+            <div class="next-orbit" onclick="showPage('home')" title="Back to the start">
+                <div class="orbit-ring"></div>
+                <div class="orbit-core">
+                    <span style="font-size: 1.4rem;">🏠</span>
+                    <span class="orbit-label">Back Home</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ LETTER MODAL ============ -->
+<div id="letter-modal">
+    <div class="modal-wrap">
+        <div class="modal-header">
+            <span class="close-modal" onclick="closeLetter()">✕</span>
+            <h2 id="modal-title">Title</h2>
+            <div class="letter-date" id="modal-date">Written in the silence</div>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+            <button class="modal-nav-btn" id="modal-prev" onclick="navigateLetter(-1)">← Prev</button>
+            <div class="modal-sign">— Always Yours</div>
+            <button class="modal-nav-btn" id="modal-next" onclick="navigateLetter(1)">Next →</button>
+        </div>
+    </div>
+</div>
+
+<footer>MADE WITH INFINITE DEVOTION FOR DIYA · 2024 — FOREVER</footer>
+
+<script>
+    // === CURSOR ===
+    const cursor = document.getElementById('cursor');
+    const trail = document.getElementById('cursor-trail');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        setTimeout(() => {
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+        }, 80);
+    });
+
+    // === WELCOME ===
+    function startExperience() {
+        const o = document.getElementById('welcome-overlay');
+        o.style.opacity = '0';
+        setTimeout(() => o.style.display = 'none', 1200);
+    }
+
+    // === PAGE NAV ===
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(id).classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // === FLOATING PARTICLES ===
+    const floaters = document.getElementById('floaters');
+    const icons = ['❤', '✦', '🌸', '✨', '☁', '❦'];
+    function spawnFloat() {
+        const el = document.createElement('div');
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.cssText = `
+            position: absolute;
+            color: rgba(255,77,109,${Math.random() * 0.25 + 0.05});
+            left: ${Math.random() * 100}vw;
+            top: 105vh;
+            font-size: ${Math.random() * 18 + 8}px;
+            pointer-events: none;
+            transition: transform ${Math.random() * 6 + 6}s linear;
+            will-change: transform;
+        `;
+        floaters.appendChild(el);
+        requestAnimationFrame(() => {
+            el.style.transform = `translateY(-115vh) rotate(${Math.random() * 360}deg)`;
+        });
+        setTimeout(() => el.remove(), 13000);
+    }
+    setInterval(spawnFloat, 500);
+
+    // === STARFIELD CANVAS ===
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const stars = Array.from({ length: 180 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.3,
+        a: Math.random(),
+        s: Math.random() * 0.005 + 0.002
+    }));
+
+    function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#060408';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+            s.a += s.s;
+            if (s.a > 1 || s.a < 0) s.s *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,200,200,${s.a * 0.7})`;
+            ctx.fill();
+        });
+        requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // === LETTERS DATA ===
+    const letters = {
+        1: {
+            title: "The First Year",
+            date: "Written on the 365th night",
+            body: `<p>Diya,</p>
+<p>The first year was the hardest. Not because it was painful — although it was — but because it was so <strong>confusing</strong>. My heart had made a decision I didn't authorize. One day, you were someone I knew. And then, suddenly, you were the reason I looked up every time a door opened.</p>
+<p>I spent the first few months trying to diagnose it. I told myself it was just admiration. Familiarity. A passing thing. I gave it a hundred names that weren't the real one. Because the real one felt too enormous to say out loud, even to myself.</p>
+<p>By the sixth month, I stopped trying to name it and started trying to manage it. I created distance. I busied myself with other things. I convinced myself that if I didn't feed the feeling, it would quietly die on its own. But here's the thing no one tells you about love — it doesn't need to be fed. It grows in the dark, in the silence, in the absence. It grows the most when you are trying the hardest to ignore it.</p>
+<p>By the end of year one, I had stopped fighting. I had accepted it. You — you were <strong>the one</strong>. Not a passing feeling. Not a phase. A home I hadn't been given the key to yet.</p>
+<p>I didn't tell you. I had no right to. But I made a quiet, private promise to myself that night: I would wait. However long it took. Because you were worth waiting for.</p>
+<p>And Diya — you were. Every single day, you were.</p>`
+        },
+        2: {
+            title: "The Silent Prayers",
+            date: "Said in the quiet between midnight and dawn",
+            body: `<p>Diya,</p>
+<p>I am not a saint. I have made mistakes, said wrong things, and fallen short in ways I am not proud of. But you made me into someone who prays. Not just occasionally — <strong>consistently</strong>. Privately. With real conviction.</p>
+<p>Every night for three years, before I closed my eyes, I had a conversation with God about you. I didn't ask for much. I never asked for you to love me back, because I didn't think I had the right to ask the universe to redirect your heart. That felt like too much to demand.</p>
+<p>I asked instead for smaller things. I prayed that you would have a good day. That whatever you were carrying that week would feel lighter. That you would laugh at something real and unexpected. That the people around you would treat you the way you deserve — with gentleness, with respect, with care.</p>
+<p>On the nights I didn't know what to say, I just said your name. Three times, like a bell. And then I trusted that something larger than me would carry the sound to wherever it needed to go.</p>
+<p>I prayed for your health. I prayed for your peace. I prayed that life would not be harder on you than necessary — and that if it was hard, you would find someone to lean on.</p>
+<p>On the hardest nights, I prayed the most selfish prayer I allowed myself: <em>"If she is meant for someone, let it be someone who will love her the way I would. Let her be with someone who will never make her feel small."</em></p>
+<p>I believe our meeting again was the universe's answer. I believe the prayers worked — not because I earned it, but because you <strong>deserved</strong> to be found by someone who had already decided you were worth every silent night.</p>
+<p>You are an answered prayer, Diya. I hope you know that.</p>`
+        },
+        3: {
+            title: "1,095 Days of Loyalty",
+            date: "The count I kept without a calendar",
+            body: `<p>Diya,</p>
+<p>Loyalty is easy when someone is standing in front of you. When they smile at you, when they remember your name, when the world gives you a hundred small confirmations that you are wanted. Loyalty in those conditions is not a virtue. It is simply the path of least resistance.</p>
+<p>Real loyalty — the kind I want you to understand I have for you — is the kind you practice in <strong>absence</strong>. In silence. Without a single guarantee that it will ever be returned. That is the loyalty I gave you for 1,095 days without you knowing.</p>
+<p>People asked me, in the second year especially, why I wasn't "moving on." They meant well. They thought they were being practical. They said things like: "You deserve to be happy now," and "Stop waiting for something that might not happen." And I heard them. I understood the logic.</p>
+<p>But here's what I could never make them understand: I wasn't suffering. Waiting for you was not a punishment I was enduring. It was a <strong>choice</strong> I made every morning when I woke up and chose not to give my heart to something lesser. I didn't stay loyal because I had no other options. I stayed loyal because nothing else felt like the truth.</p>
+<p>There were moments of doubt. I won't lie to you about that. There were nights I questioned everything. There were moments where I almost convinced myself to just let go, to be "reasonable," to do what the world was asking of me. But I always came back to the same quiet certainty: you. That I would rather wait with hope than settle without it.</p>
+<p>I kept my heart in a glass case for three years. Reserved. Untouched. Yours — even when you didn't know to claim it.</p>
+<p>And now I place it in your hands. Handle it gently, Diya. It has been waiting a long time.</p>`
+        },
+        4: {
+            title: "Why You Are 'Babu'",
+            date: "A word that carries a world",
+            body: `<p>Diya,</p>
+<p>To the world, it might sound like a simple term of endearment. A casual word. Something interchangeable with a hundred others. But when I say <strong>"Babu"</strong> to you, I am saying something that requires a paragraph to properly explain.</p>
+<p>I have never called anyone else that. Not because I never had the opportunity, but because the word never felt honest. Words only mean what the feeling behind them means. And for that word, I needed a feeling this specific.</p>
+<p>When I call you Babu, I mean: <em>you are my most precious responsibility</em>. Not a burden — a privilege. The responsibility of someone who has been trusted with something irreplaceable and knows it.</p>
+<p>I mean: <em>I will stand between you and anything that wants to hurt you</em>. Not because you cannot handle yourself — I know you can. But because it is my instinct, my deepest instinct, to protect you first and think about everything else second.</p>
+<p>I mean: <em>you are safe with me</em>. That word is a promise every time I say it. A reminder to both of us of the kind of love I am committed to giving you — tender, fierce, unconditional.</p>
+<p>I mean: <em>I see you</em>. All of you. The parts you show the world, and the parts you only let through when you've let your guard down around someone you trust. I see them all. And I love every version.</p>
+<p>It is a sacred word in my vocabulary, Diya. It lives in the same breath as "home." It belongs only to you. It always will.</p>
+<p>So when I say it — and I will say it for the rest of my life — know that every syllable is intentional. Every time, it means exactly what it meant the first time: <em>you are everything</em>.</p>`
+        },
+        5: {
+            title: "The Next 50 Years",
+            date: "A vision I have been polishing for three years",
+            body: `<p>Diya,</p>
+<p>Let me tell you what I see when I close my eyes and let myself imagine "us" properly. Not the fantasy — the real thing. The ordinary, extraordinary real thing.</p>
+<p>I see <strong>Tuesday evenings</strong> where nothing remarkable happens. We are tired from the week. You are curled on the couch reading something while I make us tea. We don't talk much, but the silence between us is the comfortable kind — the kind that takes years to build. I hand you the cup. You take a sip without looking up and say "thank you." That's it. That is one of my favorite scenes in the life I imagine.</p>
+<p>I see us <strong>disagreeing</strong>. Because I am realistic enough to know that love without friction isn't love — it's performance. I see us in the middle of an argument, and I see us choosing to come back to each other anyway. Choosing to be honest rather than comfortable. Choosing repair over pride. That is the part I look forward to, actually — not because I want the conflict, but because that is where real trust is built.</p>
+<p>I see <strong>your 40s</strong>. I see the quiet confidence you'll carry then, the way you'll move through rooms like you've stopped needing permission from them. I see myself watching you from across a dinner table full of people we love, and feeling the same impossible thing I feel right now — like I am somehow the luckiest person in every room you're in.</p>
+<p>I see <strong>the difficult years</strong>. The ones where life puts weight on us. Loss, uncertainty, exhaustion. And I see myself holding your hand through every one of them and meaning it when I say: "We will get through this. We always do."</p>
+<p>I see <strong>old age</strong>. I see you with gray in your hair and a hundred more stories to tell. I see us laughing at the same dumb things we laughed at early on. I see you still rolling your eyes at me. I see me still being completely, hopelessly in love with you.</p>
+<p>I don't just want a "now" with you, Diya. I want the forever version. All of it. Every Tuesday. Every argument. Every morning. Every quiet cup of tea. All of it — with you.</p>`
+        },
+        6: {
+            title: "The Final Vow",
+            date: "The one I will keep forever",
+            body: `<p>Diya,</p>
+<p>Every love letter ends somewhere. This is where mine ends — but where our life together begins.</p>
+<p>I want to make you a vow. Not the rehearsed kind — the real kind. The kind made in full knowledge of what I am promising and with complete willingness to be held to every word.</p>
+<p><strong>I vow to always tell you the truth.</strong> Not the cruel kind. The kind that comes from deep respect — from believing you can handle the real version of me and the real version of our life together. I will not hide things to protect you. I will be honest because I trust you enough to be.</p>
+<p><strong>I vow to protect your peace as fiercely as I protect anything I love.</strong> I will not be a source of anxiety in your life. I will be the thing that makes the anxiety quieter. When I fail at that — and sometimes I will — I will own it, fix it, and do better.</p>
+<p><strong>I vow to keep choosing you</strong> — on the days it comes easily and on the days it requires effort. Because real love is a practice. It is a decision renewed every morning. And I will make that decision, every morning, for as long as I have mornings.</p>
+<p><strong>I vow to make you feel seen.</strong> Truly seen. Not just the version you present — all of you. The quietly afraid parts. The stubborn parts. The devastatingly tender parts. I will see every version and I will love them all without condition.</p>
+<p>And most importantly — I vow that I will never let you doubt that you are <strong>loved</strong>. Not just cared for. Not just thought of. Loved. Deeply, specifically, and without reservation.</p>
+<p>You are not a chapter in my story, Diya. You are the reason I started writing.</p>
+<p>Forever yours — and meaning every word of it.</p>`
+        },
+        7: {
+            title: "The Silence",
+            date: "What I did in all the in-between time",
+            body: `<p>Diya,</p>
+<p>You may have wondered, if you thought about it at all, what I was doing in all the time that passed between us. What a person does when they love someone privately, without a script, without a role to play.</p>
+<p>I want to tell you.</p>
+<p>I learned things. Not on purpose — but because having an unreachable feeling forces you inward. I learned what I actually want from life, from a relationship, from myself. I learned the difference between what I had settled for before and what I knew, in the marrow of me, I deserved to hold out for.</p>
+<p>I read more. I wrote more. I paid closer attention to the way the sky looks just before rain, to the particular quality of light on a winter afternoon, to the sounds a house makes when everyone else is asleep. I became more present. Loving you from a distance made me more alive to the world around me, not less.</p>
+<p>I talked to God. I already told you some of this. But what I didn't mention is that those conversations became a ritual I grew to love. They were the most honest conversations of my life — more honest than anything I could have said to another person. I brought everything to them. The longing. The confusion. The hope. The fear. All of it.</p>
+<p>I practiced patience. Not the passive kind — the active kind. The kind where you train yourself to trust that timing is working in your favor even when you cannot see the evidence. Some days I was better at it than others.</p>
+<p>And I kept you safe, in the only way I could from that distance: I held the space for you. I refused to close the door. I kept believing that if it was supposed to happen, it would — and that the best thing I could do in the meantime was become someone worthy of the moment when it did.</p>
+<p>I was preparing for you, Diya. The silence was not empty. The silence was full of everything I was building for this.</p>`
+        },
+        8: {
+            title: "On Your Worst Day",
+            date: "A letter to open when the world gets heavy",
+            body: `<p>Diya,</p>
+<p>I am writing this for the version of you that doesn't feel okay. The version that is tired in a way sleep doesn't fix. The version that looks in the mirror and cannot find the person they recognize. The version that is quietly, devastatingly overwhelmed.</p>
+<p>I want you to know something important: <strong>that version of you is still my favorite.</strong> Not in spite of the struggle — but because of what it reveals. Because it takes immense courage to keep going when everything feels hard. And you have always had that courage, even when you couldn't feel it.</p>
+<p>On your worst day, I am not going anywhere. This is not a conditional love that requires you to be bright or steady or easy. You don't have to perform for me. You don't have to pretend. You are allowed to fall apart — completely, messily, without apology — and I will still be here when you're ready to put yourself back together. And if you need help putting yourself back together, I will do that too.</p>
+<p>On your worst day, please hear this: the fact that it is hard does not mean you are weak. It means you are human. It means you are carrying something real. There is no shame in that. There is only the need to be held — and you will always have that.</p>
+<p>On your worst day, come to me. Don't disappear into silence the way I know you sometimes want to. Don't convince yourself that you don't want to be a burden, because to me, you are the opposite of that. You are the person I chose. Coming to me when you are struggling is not an inconvenience. It is exactly what I am here for.</p>
+<p>On your worst day, remember that it is still <strong>a day</strong>. It will end. The next one will be different — maybe not easier, but different. And I will be in it with you. All of them. Every single one.</p>
+<p>You are not alone in this life, Diya. You haven't been since the moment I decided to wait for you — and you are certainly not alone now that you're here.</p>
+<p>On your worst day: I love you. That doesn't change. That never changes.</p>`
+        }
+    };
+
+    let currentLetterId = 1;
+    const totalLetters = 8;
+
+    function openLetter(id) {
+        currentLetterId = id;
+        renderModal();
+        document.getElementById('letter-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function renderModal() {
+        const l = letters[currentLetterId];
+        document.getElementById('modal-title').textContent = l.title;
+        document.getElementById('modal-date').textContent = l.date;
+        document.getElementById('modal-body').innerHTML = l.body;
+        document.getElementById('modal-prev').style.opacity = currentLetterId === 1 ? '0.3' : '1';
+        document.getElementById('modal-next').style.opacity = currentLetterId === totalLetters ? '0.3' : '1';
+        document.querySelector('.modal-wrap').scrollTop = 0;
+
+        // scroll modal-body to top
+        const mb = document.getElementById('modal-body');
+        if (mb) mb.scrollTop = 0;
+    }
+
+    function navigateLetter(dir) {
+        const next = currentLetterId + dir;
+        if (next >= 1 && next <= totalLetters) {
+            currentLetterId = next;
+            renderModal();
+        }
+    }
+
+    function closeLetter() {
+        document.getElementById('letter-modal').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    // === GIFTS ===
+    function revealGift(id, text) {
+        const box = document.getElementById(id);
+        if (box.classList.contains('opened')) return;
+        box.classList.add('opened');
+        box.textContent = '✦ ' + text;
+    }
+
+    // === RIPPLE ===
+    document.querySelectorAll('.gift-box, .letter-card, .next-orbit, .enter-btn').forEach(el => {
+        el.addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const r = document.createElement('span');
+            r.classList.add('ripple');
+            r.style.width = r.style.height = Math.max(rect.width, rect.height) + 'px';
+            r.style.left = (e.clientX - rect.left - rect.width / 2) + 'px';
+            r.style.top = (e.clientY - rect.top - rect.height / 2) + 'px';
+            this.style.position = 'relative';
+            this.appendChild(r);
+            setTimeout(() => r.remove(), 700);
+        });
+    });
+
+    // === CLOSE MODAL ON OUTSIDE CLICK ===
+    document.getElementById('letter-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeLetter();
+    });
+
+    // === ESC TO CLOSE ===
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLetter();
+        if (e.key === 'ArrowRight') navigateLetter(1);
+        if (e.key === 'ArrowLeft') navigateLetter(-1);
+    });
+</script>
+</body>
+</html>
